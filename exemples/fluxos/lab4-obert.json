@@ -1,0 +1,88 @@
+{
+  "id": "lab4-obert",
+  "name": "Lab 4 · Webhook obert (VULNERABLE)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab4-porpra",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1c10dc2e-3e2f-5b50-b115-bad788ba8d27",
+      "name": "Arriba un missatge",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "f81ef30b-3810-5034-a6af-36da458284c9"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.body.id, text: $json.body.text }) }}"
+      },
+      "id": "0951a695-4226-51fd-91bf-7b28485fd6d5",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ acceptat: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "871166f9-e6e1-5eff-82b8-2cb6d7526f2a",
+      "name": "Acceptat",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba un missatge": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escriu a la bústia": {
+      "main": [
+        [
+          {
+            "node": "Acceptat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,333 @@
+{
+  "id": "lab2",
+  "name": "Lab 2 · Alta amb aprovació",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab2-alta",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "2865e837-43fd-5213-8ce3-29295b238489",
+      "name": "Demanen una alta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "1bfbfb92-1aef-5245-8599-c761e1553a74",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fa36e501-d805-5f63-8bad-42acf1b0d376",
+              "leftValue": "={{ $json.body.compte ?? '' }}",
+              "rightValue": "^[a-z]{2,20}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "83c68517-8b41-5734-af99-ae1b725b7bf6",
+              "leftValue": "={{ ['alumnat', 'professorat'].includes($json.body.grup) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "5ca1a20a-ced4-5f05-ad3d-51c58868b48b",
+      "name": "Compte vàlid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ pendent: true }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "b7acd297-2414-5726-a734-55994a5fab57",
+      "name": "Pendent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'Compte o grup no vàlids' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "2dc8d3d9-c3e1-59ce-9e7b-ebb930810545",
+      "name": "No vàlid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/xat",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Alta de ${$json.body.compte} (${$json.body.grup})?`, respon_a: $execution.resumeUrl }) }}"
+      },
+      "id": "8dccd54b-c580-56b3-8c30-65be1241760c",
+      "name": "Demana permís",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-xat",
+          "name": "Xat"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 24,
+        "resumeUnit": "hours",
+        "options": {}
+      },
+      "id": "7acc7334-992d-5209-8899-12b9c85b9e9c",
+      "name": "Espera la decisió",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ],
+      "webhookId": "f8f6e854-36a8-5296-a653-f312cefbc376"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cc398bc8-1864-5cb6-ad78-197259b9a92c",
+              "leftValue": "={{ $json.body?.decisio ?? '' }}",
+              "rightValue": "aprova",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "ec070da8-aa1d-53a8-914e-4f82cb2eb0ad",
+      "name": "Aprovada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/usuaris",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ compte: $('Demanen una alta').item.json.body.compte, grup: $('Demanen una alta').item.json.body.grup }) }}"
+      },
+      "id": "22bb4c72-8a0f-5441-904c-85db9bce23ec",
+      "name": "Crea el compte",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        100
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-usuaris",
+          "name": "Usuaris"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/xat",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Alta de ${$('Demanen una alta').item.json.body.compte}: no aprovada` }) }}"
+      },
+      "id": "11fb913e-f618-5c92-8f05-aef394b2b7c4",
+      "name": "Explica que no",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        320
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-xat",
+          "name": "Xat"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Demanen una alta": {
+      "main": [
+        [
+          {
+            "node": "Compte vàlid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compte vàlid?": {
+      "main": [
+        [
+          {
+            "node": "Pendent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No vàlid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pendent": {
+      "main": [
+        [
+          {
+            "node": "Demana permís",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demana permís": {
+      "main": [
+        [
+          {
+            "node": "Espera la decisió",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Espera la decisió": {
+      "main": [
+        [
+          {
+            "node": "Aprovada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprovada?": {
+      "main": [
+        [
+          {
+            "node": "Crea el compte",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Explica que no",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

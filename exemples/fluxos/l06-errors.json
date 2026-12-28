@@ -1,0 +1,54 @@
+{
+  "id": "l06-errors",
+  "name": "L6 · Quan un flux falla",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "99165fba-14c1-5071-962c-4c640b7fbbd1",
+      "name": "Un flux ha fallat",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Ha fallat «${$json.workflow.name}» al pas «${$json.execution.lastNodeExecuted}»` }) }}"
+      },
+      "id": "c7ce6a57-743f-5663-b14f-3d66fea003aa",
+      "name": "Avisa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Un flux ha fallat": {
+      "main": [
+        [
+          {
+            "node": "Avisa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,167 @@
+{
+  "id": "l05",
+  "name": "L5 · Formulari de peticions",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l05-peticio",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ef354fdc-8d4f-5bde-b8b7-ce125e7c281e",
+      "name": "Arriba una petició",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "475bd315-9c3e-5311-8817-2fc7f7934ec1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4dfc12b3-a7ef-5c42-ac9a-f3921d3fcffc",
+              "leftValue": "={{ $json.body.correu ?? '' }}",
+              "rightValue": "^[^@\\s]+@[^@\\s]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "cd95c43c-c7b6-585b-b380-5f961fc344f1",
+              "leftValue": "={{ $json.body.text ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8e43270c-f213-58fc-abac-435ab91abbb8",
+      "name": "És completa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ de: $json.body.correu, text: $json.body.text }) }}"
+      },
+      "id": "b5936f69-6d6a-506b-92e2-76241dbbc8cf",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ rebut: true }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "0f520495-27e6-53ba-8ae6-ee7c5aa4dc93",
+      "name": "Rebut",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'Calen correu i text' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "9c47ba4a-df49-5326-a9fc-21bb41db94d6",
+      "name": "Falten dades",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba una petició": {
+      "main": [
+        [
+          {
+            "node": "És completa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "És completa?": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Falten dades",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escriu a la bústia": {
+      "main": [
+        [
+          {
+            "node": "Rebut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

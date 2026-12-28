@@ -1,0 +1,92 @@
+{
+  "id": "l06",
+  "name": "L6 · Comandes del dia",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l06-comandes",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "8620e1dc-79ab-57c1-9d04-7a021bb38c06",
+      "name": "Arriba l'ordre",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "e9499932-66c7-5ac2-8e77-79268e2df379"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://serveis:8080/inestable",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c00cdbff-0d9e-5857-b119-9b147b78997a",
+      "name": "Demana les comandes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Comandes d'avui: ${$json.comandes}` }) }}"
+      },
+      "id": "ce6412ab-5c94-53a3-be9e-dd671aae00e2",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba l'ordre": {
+      "main": [
+        [
+          {
+            "node": "Demana les comandes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demana les comandes": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "l06-errors"
+  },
+  "active": false
+}

@@ -1,0 +1,243 @@
+{
+  "id": "l11",
+  "name": "L11 · Un model classifica peticions",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l11-classifica",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "1ac83f57-7593-506a-a4d9-acacb5241ab4",
+      "name": "Arriba una petició",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "b97b6dd4-ab71-5902-a1df-015efdcb5b97",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/model",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: String($json.body.text ?? '').slice(0, 1000) }) }}"
+      },
+      "id": "6a197d13-fba5-5d5c-9aab-c47a2bdc3539",
+      "name": "Pregunta al model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "faebd20d-1ccf-593b-863c-30f664ccccca",
+              "leftValue": "={{ ['impressores', 'xarxa', 'comptes'].includes($json.categoria) && $json.prioritat === 'normal' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b6470692-d3c1-516c-9bc2-ea2e7fa72cf0",
+      "name": "Resposta permesa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/tiquets",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ titol: `Petició de ${$json.categoria}`, categoria: $json.categoria, prioritat: 'normal' }) }}"
+      },
+      "id": "8768368d-eab8-504d-bfbd-34580eed2397",
+      "name": "Obre el tiquet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-tiquets",
+          "name": "Tiquets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ tiquet: $json.id }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "cb8a5121-0797-5953-a1a5-5510842d4a87",
+      "name": "Tiquet obert",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/xat",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Petició per revisar a mà', original: String($('Arriba una petició').item.json.body.text ?? '').slice(0, 200) }) }}"
+      },
+      "id": "24ee8a2a-80ee-5347-9ff7-17a8b058a3bf",
+      "name": "Que ho miri una persona",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-xat",
+          "name": "Xat"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ revisio: true }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "85e0a8d2-95bc-54ab-9d9b-76d1c41fd4b9",
+      "name": "En revisió",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba una petició": {
+      "main": [
+        [
+          {
+            "node": "Pregunta al model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pregunta al model": {
+      "main": [
+        [
+          {
+            "node": "Resposta permesa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta permesa?": {
+      "main": [
+        [
+          {
+            "node": "Obre el tiquet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Que ho miri una persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obre el tiquet": {
+      "main": [
+        [
+          {
+            "node": "Tiquet obert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Que ho miri una persona": {
+      "main": [
+        [
+          {
+            "node": "En revisió",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

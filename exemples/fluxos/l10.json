@@ -1,0 +1,139 @@
+{
+  "id": "l10",
+  "name": "L10 · Alta amb dades personals",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l10-alta",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "7775df2f-7596-5fdd-955b-0a0cc5a638e7",
+      "name": "Arriba una alta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "75f7a471-fa68-5fb9-870d-2d041ee71ba7",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3bd77046-1457-58df-a97a-fabdea63b212",
+              "name": "referencia",
+              "value": "={{ $json.body.referencia }}",
+              "type": "string"
+            },
+            {
+              "id": "4945800f-df83-54ee-be1e-a4e8f28f965c",
+              "name": "curs",
+              "value": "={{ $json.body.curs }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ac362bee-8746-5caa-9667-4f282ee70acb",
+      "name": "Només el que cal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ referencia: $json.referencia, curs: $json.curs }) }}"
+      },
+      "id": "cfc464a0-f69d-5241-af2a-cd017b3d0aa7",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ rebut: true }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "29aa2a2a-79d6-59fd-b6a8-98a5e7b03800",
+      "name": "Rebut",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba una alta": {
+      "main": [
+        [
+          {
+            "node": "Només el que cal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Només el que cal": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escriu a la bústia": {
+      "main": [
+        [
+          {
+            "node": "Rebut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "active": false
+}

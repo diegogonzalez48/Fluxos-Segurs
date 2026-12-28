@@ -1,0 +1,10 @@
+site/
+.venv/
+__pycache__/
+.cache/
+# Mai al repositori
+exemples/secrets/
+exemples/copies/
+exemples/progres.json
+*.key
+*.pem

@@ -126,10 +126,9 @@ def l02():
 def l03():
     neteja()
     print("  … espero fins a 90 segons que el flux s'executi sol")
-    m = espera(lambda r: r["bustia"], 90, "No ha arribat res a la bústia. El flux està publicat i s'executa cada minut?")
-    text = json.dumps(m[0], ensure_ascii=False)
-    cal("srv01" in text and "87" in text, "El missatge diu quin equip és i com té el disc",
-        f"Ha arribat {text}, però hi hauria d'haver «srv01» i «87»")
+    espera(lambda r: any("srv01" in json.dumps(m) and "87" in json.dumps(m) for m in r["bustia"]), 90,
+           "No ha arribat cap missatge amb «srv01» i «87». El flux està publicat i s'executa cada minut?")
+    print("  ✔ El missatge diu quin equip és i com té el disc")
 
 
 @llico("l04", "Les dades: JSON")

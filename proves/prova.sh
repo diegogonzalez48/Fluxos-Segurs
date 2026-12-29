@@ -3,7 +3,12 @@
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")/../exemples"
-trap 'r=$?; [ $r -eq 0 ] || { echo "--- Registre d n8n"; docker compose logs --tail 60 n8n proxy; }; exit $r' EXIT
+registre() { # si alguna cosa falla, ensenya què deien n8n i el proxy
+  local r=$?
+  [ "$r" -eq 0 ] || { echo "--- Registre d'n8n"; docker compose logs --tail 60 n8n proxy; }
+  exit "$r"
+}
+trap registre EXIT
 pas() { printf '\n=== %s\n' "$*"; }
 
 pas "Munta el laboratori"

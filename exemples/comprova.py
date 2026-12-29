@@ -222,11 +222,11 @@ def l09():
     cal(copies, "Hi ha una còpia", "No hi ha cap còpia: fes ./copia.sh")
     d = f"{AQUI}/copies/{copies[-1]}"
     cal(time.time() - os.stat(d).st_mtime < 86400, "És d'avui", "L'última còpia té més d'un dia")
-    creds = open(f"{d}/credencials.json", encoding="utf-8").read()
-    noms = ("tiquets", "xat", "usuaris", "webhook")
-    cal(not any(secret(f"token_{n}") in creds for n in noms), "Les credencials hi són xifrades",
-        "Les credencials de la còpia es poden llegir!")
-    cal("clau_n8n" not in os.listdir(d), "La clau no és al costat de la còpia", "La clau és dins de la còpia: guarda-la a part")
+    dades = b"".join(open(f"{d}/{f}", "rb").read() for f in os.listdir(d))
+    cal(os.path.exists(f"{d}/database.sqlite"), "Hi ha la base de dades sencera", "Falta la base de dades: fes ./copia.sh")
+    cal(not any(secret(f"token_{n}").encode() in dades for n in ("tiquets", "xat", "usuaris")),
+        "Els testimonis hi són xifrats", "Hi ha un testimoni que es pot llegir: algun flux el porta escrit a dins")
+    cal(secret("clau_n8n").encode() not in dades, "La clau no és dins de la còpia", "La clau és dins de la còpia: guarda-la a part")
     cal(os.path.exists(f"{AQUI}/copies/restaurada"), "La còpia s'ha restaurat de debò", "Falta provar-la: ./restaura.sh")
 
 

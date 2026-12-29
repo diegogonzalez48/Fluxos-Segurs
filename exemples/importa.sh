@@ -21,8 +21,7 @@ PY
 publica() { # n8n triga uns segons a deixar anar un webhook que s'acaba de retirar
   local r
   for _ in 1 2 3 4 5; do
-    r=$(n8n publish:workflow --id="$1" 2>&1) || true
-    if ! grep -qiE 'conflict|error' <<< "$r"; then echo "Publicat: $1"; return; fi
+    if r=$(n8n publish:workflow --id="$1" 2>&1) && ! grep -qi conflict <<< "$r"; then echo "Publicat: $1"; return; fi
     sleep 3
   done
   echo "$r"

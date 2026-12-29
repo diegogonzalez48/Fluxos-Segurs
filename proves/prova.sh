@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fa el curs sencer sol, com un alumne: munta el laboratori, posa les solucions i les comprova.
 set -euo pipefail
+export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")/../exemples"
 trap 'r=$?; [ $r -eq 0 ] || { echo "--- Registre d n8n"; docker compose logs --tail 60 n8n proxy; }; exit $r' EXIT
 pas() { printf '\n=== %s\n' "$*"; }

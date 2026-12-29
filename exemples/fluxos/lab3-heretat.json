@@ -1,0 +1,127 @@
+{
+  "id": "lab3-heretat",
+  "name": "Lab 3 · Consulta de comptes (HERETAT)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab3-consulta",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e31bf464-59c3-5d03-9e5a-c20c539b2b81",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "08b309e1-e357-5396-9ee1-13c799c9d8b9"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://serveis:8080/{{ $json.body.que }}",
+        "options": {
+          "timeout": 10000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer __TOKEN_ADMIN__"
+            }
+          ]
+        }
+      },
+      "id": "1d4518cc-ece1-5ae4-b0d4-b37c33892bb8",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Consulta feta', peticio: $('Webhook').first().json }) }}"
+      },
+      "id": "9da748bb-24ac-57df-848f-75fa79cbabf6",
+      "name": "Avisa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, detall: $('HTTP Request').all().map(i => i.json) }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "6cd86345-3375-5f6f-91c4-1cb63d3f6e16",
+      "name": "Respon",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Avisa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisa": {
+      "main": [
+        [
+          {
+            "node": "Respon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all"
+  },
+  "active": false
+}

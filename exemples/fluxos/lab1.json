@@ -1,0 +1,293 @@
+{
+  "id": "lab1",
+  "name": "Lab 1 · Alerta cap a tiquet",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab1-alerta",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "10c23800-a1bf-5677-976f-efdf998e5b83",
+      "name": "Arriba una alerta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "407b54c5-48eb-5fa0-9919-67f093be4587",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cc4d4044-43a3-57e5-9c15-b600ef20dbaa",
+              "leftValue": "={{ $json.body.estat }}",
+              "rightValue": "PROBLEMA",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "f03ed4a5-650d-5910-8676-8605a64dd02f",
+      "name": "És un problema?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/tiquets",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ clau: String($json.body.id), titol: `${$json.body.equip}: ${$json.body.text}` }) }}"
+      },
+      "id": "2d8d42f6-4e92-5062-ac79-ea311363d663",
+      "name": "Obre el tiquet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-tiquets",
+          "name": "Tiquets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9ea18115-a95a-5843-b89d-84eadd2a707f",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 201,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "d3f9607b-f986-5a04-8074-636a58729e01",
+      "name": "És nou?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/xat",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Tiquet ${$json.body.id}: ${$json.body.titol}` }) }}"
+      },
+      "id": "fe8d2022-eefe-533c-854f-0769d07a61f8",
+      "name": "Avisa l'equip",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        100
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-xat",
+          "name": "Xat"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ fet: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "38e6a731-9b54-5541-8453-80685a2c3142",
+      "name": "Fet",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/tiquets/tanca",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ clau: String($json.body.id) }) }}"
+      },
+      "id": "d9f74fa7-c5c3-5696-9797-d8301aaf361a",
+      "name": "Tanca el tiquet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        420
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-tiquets",
+          "name": "Tiquets"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Arriba una alerta": {
+      "main": [
+        [
+          {
+            "node": "És un problema?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "És un problema?": {
+      "main": [
+        [
+          {
+            "node": "Obre el tiquet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tanca el tiquet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obre el tiquet": {
+      "main": [
+        [
+          {
+            "node": "És nou?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "És nou?": {
+      "main": [
+        [
+          {
+            "node": "Avisa l'equip",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisa l'equip": {
+      "main": [
+        [
+          {
+            "node": "Fet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tanca el tiquet": {
+      "main": [
+        [
+          {
+            "node": "Fet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

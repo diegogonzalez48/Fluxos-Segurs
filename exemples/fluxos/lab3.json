@@ -1,0 +1,207 @@
+{
+  "id": "lab3",
+  "name": "Lab 3 · Consulta de comptes (arreglat)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab3-consulta",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "94f47e82-559a-59fa-8321-2a1055173fa2",
+      "name": "Arriba una consulta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "9072b202-810d-5b0c-a2a1-79224ac5be2d",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fa36e501-d805-5f63-8bad-42acf1b0d376",
+              "leftValue": "={{ $json.body.compte ?? '' }}",
+              "rightValue": "^[a-z]{2,20}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b0caece9-a2ca-533f-b98c-a8bf5d391926",
+      "name": "Compte ben escrit?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://serveis:8080/usuaris",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth"
+      },
+      "id": "61d113e8-4005-5f12-8635-5dea85c86b27",
+      "name": "Llegeix els comptes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-usuaris",
+          "name": "Usuaris"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Consulta feta' }) }}"
+      },
+      "id": "e7a821ff-86aa-5568-9130-231fcd23a89d",
+      "name": "Avisa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ existeix: $('Llegeix els comptes').first().json.body.some(u => u.compte === $('Arriba una consulta').first().json.body.compte) }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "28905c72-d727-57d2-8076-b6aebcd56bc0",
+      "name": "Respon",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'Compte no vàlid' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "c80ed723-7b14-5ad2-8a2e-2d7e11fa2c03",
+      "name": "Petició no vàlida",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba una consulta": {
+      "main": [
+        [
+          {
+            "node": "Compte ben escrit?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compte ben escrit?": {
+      "main": [
+        [
+          {
+            "node": "Llegeix els comptes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Petició no vàlida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llegeix els comptes": {
+      "main": [
+        [
+          {
+            "node": "Avisa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisa": {
+      "main": [
+        [
+          {
+            "node": "Respon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "l06-errors"
+  },
+  "active": false
+}

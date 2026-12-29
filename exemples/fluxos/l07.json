@@ -1,0 +1,103 @@
+{
+  "id": "l07",
+  "name": "L7 · Petició cap a tiquet",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l07-tiquet",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "55c3d392-f736-5ad8-893e-129f508ea135",
+      "name": "Arriba una petició",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "b759639a-78c8-5f06-b068-4c5cab71a0a1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-webhook",
+          "name": "Qui truca al meu flux"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/tiquets",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ titol: String($json.body.titol ?? 'Sense títol').slice(0, 80) }) }}"
+      },
+      "id": "5cb58550-b905-53f0-8a8d-873bbf991937",
+      "name": "Obre el tiquet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-tiquets",
+          "name": "Tiquets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ tiquet: $json.id }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "cf12d96f-ffd4-5cf1-8a81-82a78b166c70",
+      "name": "Respon el número",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba una petició": {
+      "main": [
+        [
+          {
+            "node": "Obre el tiquet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obre el tiquet": {
+      "main": [
+        [
+          {
+            "node": "Respon el número",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

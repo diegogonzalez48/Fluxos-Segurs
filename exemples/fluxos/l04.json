@@ -1,0 +1,227 @@
+{
+  "id": "l04",
+  "name": "L4 · Equips amb el disc ple",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "429cada7-7245-509d-a77a-e62730bf569c",
+      "name": "Cada minut",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://serveis:8080/equips",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "f5ca1d5a-6d23-5ff2-8046-c374ef53066c",
+      "name": "Llista equips",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "equips",
+        "options": {}
+      },
+      "id": "9bedd0dd-a165-50a6-9e93-43545cd95ce9",
+      "name": "Un element per equip",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "551d3887-f268-5707-bde1-bad27e41a99d",
+              "leftValue": "={{ $json.disc }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "88d57fc4-3788-538b-91d2-cbcaac9cf3ae",
+      "name": "Disc per sobre de 80",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7936ec5c-01dd-5993-9dde-7e2d198ece19",
+              "name": "equip",
+              "value": "={{ $json.nom }}",
+              "type": "string"
+            },
+            {
+              "id": "16f67505-e24c-52b2-882b-243a4afd2971",
+              "name": "avisar",
+              "value": "={{ $json.responsable.correu }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8288c983-1720-510f-b771-b5303b7c4d71",
+      "name": "Tria els camps",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plens",
+        "options": {}
+      },
+      "id": "25814be6-068e-56dc-8b47-536f282a4c4c",
+      "name": "Junta-ho",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Discs plens', plens: $json.plens }) }}"
+      },
+      "id": "f6041c32-19a1-570b-99fc-78d774c9f10f",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Cada minut": {
+      "main": [
+        [
+          {
+            "node": "Llista equips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llista equips": {
+      "main": [
+        [
+          {
+            "node": "Un element per equip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un element per equip": {
+      "main": [
+        [
+          {
+            "node": "Disc per sobre de 80",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disc per sobre de 80": {
+      "main": [
+        [
+          {
+            "node": "Tria els camps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tria els camps": {
+      "main": [
+        [
+          {
+            "node": "Junta-ho",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Junta-ho": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

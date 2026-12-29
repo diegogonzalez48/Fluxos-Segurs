@@ -1,0 +1,91 @@
+{
+  "id": "l03",
+  "name": "L3 · El disc de srv01",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "507b50e1-e80e-5106-9133-fd6214c68793",
+      "name": "Cada minut",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://serveis:8080/estat",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "a00be7aa-28aa-58cf-8b37-c6e43eeee2ae",
+      "name": "Mira el disc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `El disc de ${$json.nom} és al ${$json.disc} %` }) }}"
+      },
+      "id": "1b3911ac-ea4d-5339-94ea-fe4c382dcf58",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Cada minut": {
+      "main": [
+        [
+          {
+            "node": "Mira el disc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mira el disc": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

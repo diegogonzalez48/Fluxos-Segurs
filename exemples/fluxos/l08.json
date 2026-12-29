@@ -1,0 +1,305 @@
+{
+  "id": "l08",
+  "name": "L8 · Missatges signats",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l08-missatge",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "b658b1e6-7d91-5fc3-bfd7-b4462bcb43cc",
+      "name": "Arriba un missatge",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "39725d64-987c-5244-9454-fad61a72711c"
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "type": "SHA256",
+        "dataPropertyName": "calculada",
+        "encoding": "hex"
+      },
+      "id": "51178742-10b2-5ad4-91e4-f14345a7df67",
+      "name": "Calcula la signatura",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "crypto": {
+          "id": "cred-hmac",
+          "name": "Clau de signatura"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8f63e6f1-69cb-504d-b57d-d824b208cd69",
+              "leftValue": "={{ $json.calculada === $json.headers['x-signatura'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "595416f5-5b36-5176-8da1-24efa432190a",
+              "leftValue": "={{ Math.abs(Date.now() / 1000 - Number($json.body.quan)) <= 300 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "13de982f-de7f-582c-ac24-532d275a1c9a",
+      "name": "Signatura bona i recent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.body.id }}",
+        "options": {
+          "scope": "workflow"
+        }
+      },
+      "id": "7788ee7c-e089-5708-b6b6-2cf1a87b19f5",
+      "name": "Ja l'havíem vist?",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        880,
+        200
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "aeac4658-8ae9-524d-bcaf-942e359a6780",
+              "leftValue": "={{ $json.body?.id ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "6857da7e-e4ad-50f9-a971-d2633d8a0526",
+      "name": "És nou?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://serveis:8080/bustia",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.body.id, text: String($json.body.text ?? '').slice(0, 200) }) }}"
+      },
+      "id": "f86953a2-976a-57b5-a2b7-11a7b32c2858",
+      "name": "Escriu a la bústia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ acceptat: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c4d0f851-f2c9-546b-a8a7-55cadcee2639",
+      "name": "Acceptat",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'Repetit' }) }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "id": "74f4fce7-4c32-54ee-baa1-d68df55687c2",
+      "name": "Repetit",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'No autoritzat' }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "0c0e6122-fd44-5279-8d07-eafb7af51746",
+      "name": "No autoritzat",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        460
+      ]
+    }
+  ],
+  "connections": {
+    "Arriba un missatge": {
+      "main": [
+        [
+          {
+            "node": "Calcula la signatura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcula la signatura": {
+      "main": [
+        [
+          {
+            "node": "Signatura bona i recent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signatura bona i recent?": {
+      "main": [
+        [
+          {
+            "node": "Ja l'havíem vist?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No autoritzat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ja l'havíem vist?": {
+      "main": [
+        [
+          {
+            "node": "És nou?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "És nou?": {
+      "main": [
+        [
+          {
+            "node": "Escriu a la bústia",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Repetit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escriu a la bústia": {
+      "main": [
+        [
+          {
+            "node": "Acceptat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

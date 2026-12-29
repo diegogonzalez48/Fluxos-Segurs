@@ -1,0 +1,87 @@
+site_name: Fluxos segurs
+site_description: "Automatitzar amb n8n sense regalar les claus. Curs d'autoaprenentatge amb correcció automàtica"
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/Fluxos-Segurs/
+repo_url: https://github.com/diegogonzalez48/Fluxos-Segurs
+repo_name: Fluxos-Segurs
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - "Com estudiar": com-estudiar.md
+  - "1 · Començar":
+      - "L0 · Què és un flux": l00-que-es.md
+      - "L1 · Zapier, Make i n8n": l01-comparar.md
+      - "L2 · El teu n8n": l02-installa.md
+      - "L3 · El primer flux": l03-primer.md
+  - "2 · Construir":
+      - "L4 · Les dades: JSON": l04-json.md
+      - "L5 · Webhooks": l05-webhooks.md
+      - "L6 · Quan falla": l06-errors.md
+  - "3 · Assegurar":
+      - "L7 · Credencials": l07-credencials.md
+      - "L8 · Missatges signats": l08-signatures.md
+      - "L9 · Actualitzar i copiar": l09-copies.md
+      - "L10 · Dades personals": l10-dades.md
+      - "L11 · IA dins d'un flux": l11-ia.md
+  - "4 · Laboratoris":
+      - "Lab 1 · D'alerta a tiquet": labs/lab1-alerta.md
+      - "Lab 2 · Alta amb aprovació": labs/lab2-alta.md
+      - "Lab 3 · El flux heretat": labs/lab3-heretat.md
+      - "Lab 4 · Porpra": labs/lab4-porpra.md
+  - Annexos:
+      - "A · Full de referència": annexos/xuleta.md
+      - "B · Resolució de problemes": annexos/problemes.md
+      - "C · Ús als mòduls": annexos/moduls.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ dins les pàgines: el que es llegeix és el que s'ha executat.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true

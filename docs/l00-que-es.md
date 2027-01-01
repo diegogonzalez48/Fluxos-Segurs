@@ -20,6 +20,8 @@ La Marta no desapareix: ara mira els casos estranys, que és el que un flux no s
 
 ## Les quatre peces
 
+[![Un disparador, tres passos i una credencial per a cada programa](assets/images/que-es-un-flux.svg){ width="800" loading=lazy }](assets/images/que-es-un-flux.svg)
+
 | Peça | Què és | Exemple |
 | --- | --- | --- |
 | **Disparador** (*trigger*) | El que l'engega | Cada dia a les 8, o quan algú hi truca |

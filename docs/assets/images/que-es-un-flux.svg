@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Un disparador i uns quants passos</title>
+<desc id="d">Arriba una inscripció i engega el flux, que l&#x27;apunta al full, crea el compte i avisa el tutor. Les dades passen d&#x27;un pas a l&#x27;altre. Cada pas fa servir una credencial. Els casos estranys van a una persona.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="fa34700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a34700"/></marker></defs>
+<rect x="1" y="1" width="798" height="418" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Un disparador i uns quants passos</text>
+<rect x="28.0" y="82.0" width="156.0" height="72" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="106.0" y="114.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Disparador</text>
+<text x="106.0" y="133.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">arriba una inscripció</text>
+<rect x="224.0" y="82.0" width="156.0" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="302.0" y="114.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Pas 1</text>
+<text x="302.0" y="133.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">l&#x27;apunta al full</text>
+<polyline points="186.0,118 222.0,118" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="420.0" y="82.0" width="156.0" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="498.0" y="114.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Pas 2</text>
+<text x="498.0" y="133.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">crea el compte</text>
+<polyline points="382.0,118 418.0,118" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="616.0" y="82.0" width="156.0" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="694.0" y="114.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Pas 3</text>
+<text x="694.0" y="133.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">avisa el tutor</text>
+<polyline points="578.0,118 614.0,118" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<text x="204.0" y="74" font-size="12.5" fill="#48606a" text-anchor="middle" font-weight="400">dades</text>
+<text x="400.0" y="74" font-size="12.5" fill="#48606a" text-anchor="middle" font-weight="400">dades</text>
+<text x="596.0" y="74" font-size="12.5" fill="#48606a" text-anchor="middle" font-weight="400">dades</text>
+<polyline points="302.0,196 302.0,158" fill="none" stroke="#a34700" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#fa34700)"/>
+<g stroke="#a34700" stroke-width="4" fill="none"><circle cx="290.0" cy="212" r="8"/><path d="M298.0 212h22m-5 0v8m-7-8v6"/></g>
+<text x="302.0" y="242" font-size="13" fill="#a34700" text-anchor="middle" font-weight="600">full de càlcul</text>
+<polyline points="498.0,196 498.0,158" fill="none" stroke="#a34700" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#fa34700)"/>
+<g stroke="#a34700" stroke-width="4" fill="none"><circle cx="486.0" cy="212" r="8"/><path d="M494.0 212h22m-5 0v8m-7-8v6"/></g>
+<text x="498.0" y="242" font-size="13" fill="#a34700" text-anchor="middle" font-weight="600">programa de comptes</text>
+<polyline points="694.0,196 694.0,158" fill="none" stroke="#a34700" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#fa34700)"/>
+<g stroke="#a34700" stroke-width="4" fill="none"><circle cx="682.0" cy="212" r="8"/><path d="M690.0 212h22m-5 0v8m-7-8v6"/></g>
+<text x="694.0" y="242" font-size="13" fill="#a34700" text-anchor="middle" font-weight="600">correu</text>
+<text x="106.0" y="216" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Credencials</text>
+<text x="106.0" y="236" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">una per programa</text>
+<rect x="28" y="262" width="744" height="48" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.7"/>
+<circle cx="58" cy="272" r="9" fill="#6a3d9a"/><path d="M41 302a17 17 0 0 1 34 0z" fill="#6a3d9a"/>
+<text x="88" y="292" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">El que el flux no sap resoldre ho mira una persona: un nom repetit, un correu que no existeix…</text>
+<rect x="28" y="326" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="350" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Qui controla el flux té tots els permisos de les seves credencials. Dona&#x27;n el mínim a cada una.</text>
+<text x="44" y="372" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Abans de fer-ne un: passa prou sovint? I si falla de nit, qui se n&#x27;adona?</text>
+</svg>

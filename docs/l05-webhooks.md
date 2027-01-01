@@ -5,6 +5,8 @@
 
 ## Preguntar o que t'avisin
 
+[![Preguntar cada estona no obre cap porta; un webhook avisa a l'instant però n'obre una](assets/images/preguntar-o-avisar.svg){ width="800" loading=lazy }](assets/images/preguntar-o-avisar.svg)
+
 | | Preguntar cada X minuts (*polling*) | Webhook |
 | --- | --- | --- |
 | Quan t'assabentes | Al cap d'uns minuts | A l'instant |

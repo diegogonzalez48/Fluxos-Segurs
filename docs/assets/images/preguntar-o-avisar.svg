@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Preguntar cada estona o que t&#x27;avisin</title>
+<desc id="d">Amb polling el flux pregunta cada cinc minuts i gairebé sempre no hi ha res. Amb un webhook l&#x27;altre programa truca quan passa alguna cosa, però cal una porta oberta i comprovar qui truca.</desc>
+<defs><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="fa34700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a34700"/></marker></defs>
+<rect x="1" y="1" width="798" height="438" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Preguntar cada estona o que t&#x27;avisin</text>
+<rect x="28" y="62" width="360" height="250" rx="12" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="42" y="85" font-size="15" fill="#0b57a4" text-anchor="start" font-weight="700">Preguntar (polling)</text>
+<rect x="66" y="102" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="102" cy="108.5" r="2.4" fill="#fff"/><rect x="72" y="107.2" width="16" height="2.6" fill="#fff"/>
+<rect x="66" y="117" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="102" cy="123.5" r="2.4" fill="#fff"/><rect x="72" y="122.2" width="16" height="2.6" fill="#fff"/>
+<rect x="66" y="132" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="102" cy="138.5" r="2.4" fill="#fff"/><rect x="72" y="137.2" width="16" height="2.6" fill="#fff"/>
+<text x="88" y="168" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700">El teu flux</text>
+<rect x="306" y="102" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="342" cy="108.5" r="2.4" fill="#fff"/><rect x="312" y="107.2" width="16" height="2.6" fill="#fff"/>
+<rect x="306" y="117" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="342" cy="123.5" r="2.4" fill="#fff"/><rect x="312" y="122.2" width="16" height="2.6" fill="#fff"/>
+<rect x="306" y="132" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="342" cy="138.5" r="2.4" fill="#fff"/><rect x="312" y="137.2" width="16" height="2.6" fill="#fff"/>
+<text x="328" y="168" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700">L&#x27;altre</text>
+<polyline points="88,178 88,262" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="328,178 328,262" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="412" y="62" width="360" height="250" rx="12" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<text x="426" y="85" font-size="15" fill="#a34700" text-anchor="start" font-weight="700">Que t&#x27;avisin (webhook)</text>
+<rect x="450" y="102" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="486" cy="108.5" r="2.4" fill="#fff"/><rect x="456" y="107.2" width="16" height="2.6" fill="#fff"/>
+<rect x="450" y="117" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="486" cy="123.5" r="2.4" fill="#fff"/><rect x="456" y="122.2" width="16" height="2.6" fill="#fff"/>
+<rect x="450" y="132" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="486" cy="138.5" r="2.4" fill="#fff"/><rect x="456" y="137.2" width="16" height="2.6" fill="#fff"/>
+<text x="472" y="168" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700">El teu flux</text>
+<rect x="690" y="102" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="726" cy="108.5" r="2.4" fill="#fff"/><rect x="696" y="107.2" width="16" height="2.6" fill="#fff"/>
+<rect x="690" y="117" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="726" cy="123.5" r="2.4" fill="#fff"/><rect x="696" y="122.2" width="16" height="2.6" fill="#fff"/>
+<rect x="690" y="132" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="726" cy="138.5" r="2.4" fill="#fff"/><rect x="696" y="137.2" width="16" height="2.6" fill="#fff"/>
+<text x="712" y="168" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700">L&#x27;altre</text>
+<polyline points="472,178 472,262" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="712,178 712,262" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="92,194 324,194" fill="none" stroke="#0b57a4" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f0b57a4)" marker-start="url(#f0b57a4)"/>
+<rect x="148.0" y="181.95" width="120" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="208" y="197.55" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">hi ha res?  no</text>
+<polyline points="92,222 324,222" fill="none" stroke="#0b57a4" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f0b57a4)" marker-start="url(#f0b57a4)"/>
+<rect x="148.0" y="209.95" width="120" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="208" y="225.55" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">hi ha res?  no</text>
+<polyline points="92,250 324,250" fill="none" stroke="#0b57a4" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f0b57a4)" marker-start="url(#f0b57a4)"/>
+<rect x="137.0" y="237.95" width="142" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="208" y="253.55" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">hi ha res?  sí, 1</text>
+<polyline points="710,222 476,222" fill="none" stroke="#a34700" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#fa34700)"/>
+<rect x="528.5" y="209.95" width="127" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#a34700" stroke-width="1.2"/>
+<text x="592" y="225.55" font-size="13" fill="#a34700" text-anchor="middle" font-weight="600">ha passat això!</text>
+<text x="208" y="296" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">Cap porta oberta. Arriba tard.</text>
+<text x="592" y="296" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">A l&#x27;instant. Una porta oberta.</text>
+<rect x="28" y="328" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="352" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">A la porta del webhook hi pot trucar qualsevol: comprova la signatura i l&#x27;hora abans de fer res.</text>
+<text x="44" y="374" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Si el teu servidor és apagat, l&#x27;avís es perd, tret que l&#x27;altre hi torni.</text>
+<text x="44" y="396" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Respon de seguida i fes la feina després: qui truca no espera gaire.</text>
+</svg>

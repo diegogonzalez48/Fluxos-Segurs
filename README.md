@@ -44,4 +44,6 @@ Es genera amb [Zensical](https://zensical.org/) i es publica a GitHub Pages amb 
 
 - `exemples.yml`: el curs sencer, quan canvien els exemples i l'1 de cada mes. `auditoria.yml`: `pip-audit`, ShellCheck i enllaços. Dependabot, cada dilluns; no vigila les versions de `.env`.
 
+Els dibuixos són a `docs/assets/images/` i es generen amb `python3 eines/dibuixos/genera.py` (només biblioteca estàndard). No es retoquen a mà.
+
 Contingut: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). n8n té la seva pròpia llicència i no s'hi distribueix.

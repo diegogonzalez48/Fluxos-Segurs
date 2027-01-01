@@ -5,6 +5,8 @@
 
 ## El que es pot esperar
 
+[![El text de fora passa pel model, una comprovació i una persona abans de fer res](assets/images/ia-en-un-flux.svg){ width="800" loading=lazy }](assets/images/ia-en-un-flux.svg)
+
 | Bona idea | Mala idea |
 | --- | --- |
 | Triar entre cinc categories | Decidir a qui es dona accés |
